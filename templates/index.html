@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card">
+  <h1>Построить маршрут</h1>
+  <p class="hint">
+    Введите точки вручную (по одной на строку) или загрузите CSV.
+    Формат строки: <code>адрес; широта; долгота</code> или <code>широта; долгота</code>.
+  </p>
+
+  <form method="post" action="{{ url_for('upload') }}"
+      enctype="multipart/form-data" id="route-form">
+
+    <label for="route-name">Название маршрута</label>
+    <input id="route-name" type="text" name="name"
+         placeholder="Например, доставка 15.05" maxlength="120">
+
+    <label for="addresses">Список точек — по одной на строку</label>
+    <textarea id="addresses" name="addresses" rows="7"
+            placeholder="адрес; широта; долгота — например: ул. Ленина, 10; 55.7558; 37.6173"></textarea>
+
+    <details class="example-box">
+      <summary>Показать пример заполнения</summary>
+      <pre>ул. Ленина, 10; 55.7558; 37.6173
+        ул. Пушкина, 5; 55.7601; 37.6186
+        ТЦ «Галерея»; 55.7691; 37.6320
+
+        /* или только координаты */
+        55.7558; 37.6173
+        55.7601; 37.6186
+        55.7691; 37.6320
+      </pre>
+    </details>
+
+    <label for="csv-file">...или CSV-файл</label>
+    <input id="csv-file" type="file" name="csv_file" accept=".csv,text/csv">
+
+    <label class="checkbox">
+      <input type="checkbox" name="closed"> Вернуться в начальную точку
+    </label>
+
+    <button type="submit" class="btn-primary">Рассчитать и показать на карте</button>
+  </form>
+
+<script>
+  // Клиентская проверка: не отправляем пустую форму,
+  // чтобы пользователь сразу видел причину, а не серверный flash.
+  document.getElementById('route-form').addEventListener('submit', function (e) {
+    const text = document.getElementById('addresses').value.trim();
+    const fileInput = document.getElementById('csv-file');
+    const hasFile = fileInput.files && fileInput.files.length > 0;
+    if (!text && !hasFile) {
+      e.preventDefault();
+      alert('Введите хотя бы одну точку в «Список точек» или выберите CSV-файл.');
+    }
+  });
+</script>
+
+</section>
+
+{% if routes %}
+<section class="card">
+  <h2>Последние маршруты</h2>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Название</th><th>Точек</th><th>Длина, км</th><th>Создан</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for r in routes %}
+      <tr>
+        <td>{{ r['id'] }}</td>
+        <td><a href="{{ url_for('show_route', route_id=r['id']) }}">{{ r['name'] }}</a></td>
+        <td>{{ r['points_count'] }}</td>
+        <td>{{ '%.2f'|format(r['total_distance']) }}</td>
+        <td>{{ r['created_at'] }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_route', route_id=r['id']) }}"
+                onsubmit="return confirm('Удалить маршрут?')">
+            <button class="btn-ghost">Удалить</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% endblock %}

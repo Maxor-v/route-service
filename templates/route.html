@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ route['name'] }}{% endblock %}
+{% block content %}
+
+<section class="card">
+  <div class="row-between">
+    <div>
+      <h1>{{ route['name'] }}</h1>
+      <p class="hint">
+        Точек: <b>{{ route['points_count'] }}</b> ·
+        Длина: <b>{{ '%.2f'|format(route['total_distance']) }} км</b> ·
+        {{ 'замкнутый' if route['closed'] else 'незамкнутый' }} маршрут ·
+        {{ route['created_at'] }}
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn-primary" href="{{ url_for('export_png', route_id=route['id']) }}">Скачать PNG</a>
+      <a class="btn-ghost"   href="{{ url_for('export_csv', route_id=route['id']) }}">Скачать CSV</a>
+      <a class="btn-ghost"   href="{{ url_for('index') }}">← К списку</a>
+    </div>
+  </div>
+</section>
+
+<section class="card map-card">
+  <iframe src="{{ url_for('route_map', route_id=route['id']) }}"
+          title="Карта маршрута" loading="lazy"></iframe>
+</section>
+
+<section class="card">
+  <h2>Порядок объезда</h2>
+  <ol class="stop-list">
+    {% for p in points %}
+      <li>
+        <span class="stop-num">{{ loop.index }}</span>
+        <span class="stop-addr">{{ p['address'] }}</span>
+        <span class="stop-coord">{{ '%.6f'|format(p['lat']) }}, {{ '%.6f'|format(p['lon']) }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% endblock %}

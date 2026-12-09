@@ -1,0 +1,67 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- Виртуальное окружение ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- Переменные окружения и секреты ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- База данных ----------
+*.db
+*.sqlite
+*.sqlite3
+routes.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---------- Загрузки и экспорты ----------
+uploads/
+exports/
+*.png
+!static/**/*.png
+!docs/**/*.png
+
+# ---------- IDE / редакторы ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Тесты и покрытие ----------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ---------- Логи ----------
+*.log
+logs/
+
+# ---------- Прочее ----------
+.cache/
+*.bak
+*.tmp

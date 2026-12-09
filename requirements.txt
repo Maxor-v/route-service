@@ -1,0 +1,4 @@
+Flask==3.0.3
+folium==0.16.0
+matplotlib==3.8.4
+python-dotenv==1.0.1
